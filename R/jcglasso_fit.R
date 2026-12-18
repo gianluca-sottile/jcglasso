@@ -143,7 +143,7 @@ jcglasso.fit <- function(Z, diagonal, wB, wTht, wOmg, grid, nu, alpha1, alpha2, 
         Tht[] <- r$Tht; ninner <- ninner + r$nit; inner <- max(inner, r$conv)
         dlt <- max(rel_change(Tht, Tht_o, f), if (q) rel_change(B, B_o, f) else 0,
                    if (q) rel_change(Omg, Omg_o, f) else 0)
-        if (trace == 2L) cat(sprintf("    EM step %4d: max relative change = %.3e\n", it, dlt))
+        if (trace == 2L) message(sprintf("    EM step %4d: max relative change = %.3e", it, dlt))
         if (dlt <= thr.em) { code <- 0L; break }
       }
       if (code == 0L && inner != 0L) code <- 2L
@@ -164,7 +164,7 @@ jcglasso.fit <- function(Z, diagonal, wB, wTht, wOmg, grid, nu, alpha1, alpha2, 
       psiOut[, , h, o] <- psi
       nit[, h, o] <- c(it, ninner)
       conv[h, o] <- code
-      if (trace >= 1L) cat(sprintf("model (lambda %d, rho %d): lambda = %.4g, rho = %.4g, nu = %.4g, EM steps = %d%s\n",
+      if (trace >= 1L) message(sprintf("model (lambda %d, rho %d): lambda = %.4g, rho = %.4g, nu = %.4g, EM steps = %d%s",
                                    h, o, lambda[h], rho[o], nuv[o], it, if (code) " (not converged)" else ""))
       cur <- list(psi = psi, Tht = Tht, B = B, Omg = Omg)
       if (o == 1L) first_of_row <- cur

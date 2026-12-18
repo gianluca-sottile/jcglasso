@@ -15,8 +15,10 @@ Description: Joint conditional graphical lasso estimator for multiple
     of K sub-populations, the package estimates a sparse precision matrix of the
     predictors, sparse regression coefficients and a sparse conditional precision
     matrix of the responses, with group lasso penalties that encourage similar
-    structures across sub-populations. Estimation uses an EM algorithm with joint
-    graphical lasso (ADMM) and accelerated proximal gradient steps. Model
+    structures across sub-populations. Estimation uses an expectation-maximization
+    (EM) algorithm whose maximization steps combine the joint graphical lasso,
+    solved by the alternating direction method of multipliers (ADMM), with
+    accelerated proximal gradient steps. Model
     selection, maximum likelihood refitting, simulation of data and graph
     representations of the fitted models are also provided.
 License: GPL (>= 2)
@@ -41,4 +43,4 @@ Config/testthat/edition: 3
 Encoding: UTF-8
 Language: en-US
 Roxygen: list(markdown = TRUE)
-Config/roxygen2/version: 8.1.1
+RoxygenNote: 7.3.3

@@ -44,7 +44,8 @@
 #' @param maxit.bcd,thr.bcd maximum number of iterations and tolerance of the
 #'   algorithms of the M-step.
 #' @param trace integer: `0` no output, `1` one line for each fitted model, `2`
-#'   also the EM iterations.
+#'   also the EM iterations. The progress is reported with [message()], so it can
+#'   be silenced with [suppressMessages()].
 #'
 #' @details
 #' Let \eqn{f_k = n_k / n}. For given tuning parameters, the estimator maximizes
